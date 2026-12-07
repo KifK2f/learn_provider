@@ -1,31 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:learn_provider/model/count_type.dart';
 import 'package:learn_provider/providers/count_provider.dart';
+import 'package:learn_provider/widgets/simple_widgets/count_button.dart';
+import 'package:learn_provider/widgets/simple_widgets/counter_text.dart';
 import 'package:provider/provider.dart';
 
 class CounterPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: .center,
+      return Column(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          const Text('You have pushed the button this many times:'),
-          Text(
-            '${context.watch<CountProvider>().count}',
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
+          const Text('Votre numéro choisi est le '),
+          CounterText(),
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              FloatingActionButton(
-                onPressed: (() => context.read<CountProvider>().incrementCounter()),
-                heroTag: 0,
-                child: const Icon(Icons.add),
-              ),
+              CountButton(type: CountType.decrement),
+              CountButton(type: CountType.reset),
+              CountButton(type: CountType.increment),
             ],
           )
         ],
-      ),
     );
   }
 }
