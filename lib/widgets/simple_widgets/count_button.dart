@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:learn_provider/providers/color_provider.dart';
 import 'package:learn_provider/providers/count_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -13,6 +14,8 @@ class CountButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return FloatingActionButton(
         onPressed: (() => handleAction(context)),
+      backgroundColor: context.watch<ColorProvider>().color,
+      shape: const CircleBorder(),
       heroTag: type,
       child: type.getIcon(),
     );

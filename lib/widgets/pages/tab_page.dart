@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:learn_provider/widgets/pages/color_page.dart';
 import 'package:learn_provider/widgets/pages/counter_page.dart';
+import 'package:learn_provider/widgets/pages/todo_list.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/color_provider.dart';
@@ -29,7 +30,7 @@ class TabPage extends StatelessWidget {
           body: TabBarView(children: [
             CounterPage(),
             ColorPage(),
-            CounterPage(),
+            TodoList(),
           ]),
         )
     );
